@@ -1,0 +1,51 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "src/images"
+public_folder: "/images"
+
+site_url: https://your-site-name.netlify.app
+display_url: https://your-site-name.netlify.app
+
+collections:
+  - name: "posts"
+    label: "Posts"
+    label_singular: "Post"
+    folder: "src/posts"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    identifier_field: title
+    summary: "{{title}} — {{date}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, default: "" }
+      - label: "Type"
+        name: "type"
+        widget: "select"
+        default: "serious"
+        options:
+          - { label: "Serious", value: "serious" }
+          - { label: "Light", value: "light" }
+      - label: "Topics"
+        name: "topics"
+        widget: "select"
+        multiple: true
+        min: 1
+        max: 2
+        hint: "Pick 1–2 broad tags. Use Uncategorised if nothing fits."
+        options:
+          - "Book Review"
+          - "Story"
+          - "Society & Politics"
+          - "Culture"
+          - "Tech & Build"
+          - "Uncategorised"
+      - { label: "Excerpt", name: "excerpt", widget: "text", hint: "One or two lines, shown on the home page." }
+      - { label: "Cover Image", name: "cover", widget: "image", required: false, hint: "Upload a photo, or leave blank for no image." }
+      - { label: "Cover Alt Text", name: "coverAlt", widget: "string", required: false }
+      - { label: "Cover Caption", name: "coverCaption", widget: "string", required: false }
+      - { label: "Body", name: "body", widget: "markdown" }

@@ -1,0 +1,52 @@
+---
+layout: base.njk
+title: Undated — notes, reviews & stories
+nav: index
+permalink: /index.html
+---
+<div class="wrap">
+  <section class="hero">
+    <h1>Views, reviews, and things worth filing away.</h1>
+    <p>Book reviews, short stories, and essays &mdash; some serious, some not, sorted here as they're written.</p>
+  </section>
+
+  <div class="filter-bar">
+    <span class="filter-bar__label">Filter</span>
+    <select id="tag-select" class="filter-select" aria-label="Filter posts by tag">
+      <option value="All">All tags</option>
+      {% for tag in tags %}<option value="{{ tag }}">{{ tag }}</option>{% endfor %}
+    </select>
+    <div id="tag-pills" class="pill-row" role="group" aria-label="Filter posts by tag">
+      <button class="pill" type="button" aria-pressed="true" data-tag="All">All</button>
+      {% for tag in tags %}<button class="pill" type="button" aria-pressed="false" data-tag="{{ tag }}">{{ tag }}</button>{% endfor %}
+    </div>
+    <span id="result-count" class="result-count"></span>
+  </div>
+
+  <ul id="post-list" class="post-list">
+    {% for post in collections.posts %}
+    <li data-tags="{{ post.data.topics | join('|') }}">
+      <a class="post-row" href="{{ post.url }}">
+        {% if post.data.cover %}
+        <img class="post-row__thumb" src="{{ post.data.cover }}" alt="" loading="lazy" />
+        {% else %}
+        <div class="post-row__thumb post-row__thumb--empty">No image</div>
+        {% endif %}
+        <div>
+          <div class="post-row__eyebrow">
+            <span class="dot dot--{{ post.data.type }}" aria-hidden="true"></span>{{ post.date | postDate }}
+          </div>
+          <h2>{{ post.data.title }}</h2>
+          <p>{{ post.data.excerpt }}</p>
+          <div class="pill-row">
+            {% for tag in post.data.topics %}<span class="pill pill--static">{{ tag }}</span>{% endfor %}
+          </div>
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+    <li id="empty-state" class="empty-state" style="display:none;">Nothing filed under this tag yet.</li>
+  </ul>
+</div>
+
+<script src="/js/main.js"></script>

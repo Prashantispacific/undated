@@ -1,0 +1,56 @@
+---
+layout: base.njk
+title: About — Undated
+nav: about
+permalink: /about.html
+---
+<div class="wrap wrap--narrow">
+  <div class="article-header">
+    <h1>About this register</h1>
+    <p class="dek">A running personal record &mdash; book reviews, short stories, and essays on things political and not. No fixed schedule, no fixed mood.</p>
+  </div>
+  <article class="article-body">
+    <p>This is a personal log rather than a publication with a beat. Some entries are reading notes on a book. Some are short fiction. Some are arguments about something in the news that annoyed or interested me enough to write down. The tags on each entry are meant as a loose filing system, not a taxonomy &mdash; broad enough to browse by, not so granular that they become their own maintenance job.</p>
+    <p>Get in touch or follow along elsewhere. You can reach out directly via the form below.</p>
+    
+    <section class="contact-section">
+      <h2>Get in Touch</h2>
+      <form action="https://formsubmit.co/your-email@example.com" method="POST" class="contact-form">
+        <!-- Disable captcha for seamless experience -->
+        <input type="hidden" name="_captcha" value="false">
+        
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" name="name" id="name" required placeholder="Your Name">
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" name="email" id="email" required placeholder="you@example.com">
+        </div>
+        
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea name="message" id="message" rows="5" required placeholder="Write your message here..."></textarea>
+        </div>
+        
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+      <div id="form-success" class="form-success-message" style="display: none;">
+        Thank you! Your message has been sent successfully.
+      </div>
+    </section>
+  </article>
+  
+  <a href="/index.html" class="back-link">&larr; Back to index</a>
+</div>
+
+<script>
+  if (window.location.search.includes("success=true")) {
+    const successEl = document.getElementById("form-success");
+    if (successEl) {
+      successEl.style.display = "block";
+      successEl.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+</script>

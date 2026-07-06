@@ -1,0 +1,29 @@
+---
+layout: base.njk
+---
+<div class="wrap wrap--narrow">
+
+  <div class="article-header">
+    <div class="article-header__eyebrow">
+      <span class="dot dot--{{ type }}" aria-hidden="true"></span>
+      {{ page.date | postDate }} &nbsp;&middot;&nbsp; {{ content | readingTime }} min read
+    </div>
+    <h1>{{ title }}</h1>
+    {% if excerpt %}<p class="dek">{{ excerpt }}</p>{% endif %}
+
+    {% if cover %}
+    <img class="article-cover" src="{{ cover }}" alt="{{ coverAlt or '' }}" />
+    {% if coverCaption %}<p class="article-cover-caption">{{ coverCaption }}</p>{% endif %}
+    {% endif %}
+  </div>
+
+  <article class="article-body">
+    {{ content | safe }}
+  </article>
+
+  <div class="article-tags">
+    {% for tag in topics %}<span class="pill pill--static">{{ tag }}</span>{% endfor %}
+  </div>
+
+  <a href="/index.html" class="back-link">&larr; Back to index</a>
+</div>
