@@ -18,6 +18,8 @@ permalink: /about.html
       <form action="https://formsubmit.co/your-email@example.com" method="POST" class="contact-form">
         <!-- Disable captcha for seamless experience -->
         <input type="hidden" name="_captcha" value="false">
+        <!-- Redirection to success state on about page -->
+        <input type="hidden" name="_next" value="https://logsbypg.netlify.app/about.html?success=true">
         
         <div class="form-group">
           <label for="name">Name</label>

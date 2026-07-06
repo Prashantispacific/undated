@@ -5,8 +5,8 @@ backend:
 media_folder: "src/images"
 public_folder: "/images"
 
-site_url: https://your-site-name.netlify.app
-display_url: https://your-site-name.netlify.app
+site_url: https://logsbypg.netlify.app
+display_url: https://logsbypg.netlify.app
 
 collections:
   - name: "posts"

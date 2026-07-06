@@ -2,3 +2,11 @@ node_modules/
 _site/
 .DS_Store
 *.log
+
+# Local Netlify folder
+.netlify
+
+# Netlify skills & scratch files
+.agents/
+skills-lock.json
+find_site_results.txt
